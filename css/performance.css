@@ -1,17 +1,90 @@
-/* Use the supplied original for every banner, with CSS-only composition. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --global-bg: #101220;
+  --card-bg: #191c2e;
+  --sidebar-bg: #191c2e;
+  --sidebar-menu-bg: #222640;
+  --search-bg: #191c2e;
+  --btn-bg: #272b43;
+  --btn-hover-color: #43456a;
+  --blockquote-bg: #252943;
+  --font-color: #d8dbee;
+  --text-highlight-color: #f0f1ff;
+  --timeline-bg: #242840;
+}
+
 #page-header.optimized-hero {
-  background-image: url('/assets/mainpage.jpg?v=original-32d608fe');
+  isolation: isolate;
+  background-color: #141728;
 }
 
-#page-header.post-bg.optimized-hero {
-  background-position: center 30%;
+.hero-picture,
+#page-header.optimized-hero:not(.not-top-img)::before,
+.hero-loading {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-@media (max-width: 767px) {
-  #page-header.optimized-hero {
-    /* Keep both faces in view without cropping or recompressing the file. */
-    background-position: 66% center;
-    /* Avoid repainting a fixed, full-screen background during touch scrolling. */
-    background-attachment: scroll;
-  }
+.hero-picture {
+  display: block;
+  z-index: -2;
+  transition: opacity 360ms ease;
+}
+
+.hero-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.full_page .hero-picture img {
+  object-position: center;
+}
+
+#page-header.optimized-hero:not(.not-top-img)::before {
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(15, 17, 31, .75), rgba(23, 23, 41, .38) 31%, rgba(20, 22, 39, .46) 66%, rgba(16, 18, 32, .88));
+}
+
+.hero-pending .hero-picture,
+.hero-image-failed .hero-picture {
+  opacity: 0;
+}
+
+.hero-loading:not([hidden]) {
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 42%, #292742, #141728 65%);
+  color: #eeeaff;
+}
+
+.hero-loading span {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  font-size: .875rem;
+  letter-spacing: .08em;
+}
+
+.hero-loading span::before {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #4c4c6d;
+  border-top-color: #d3bfff;
+  border-radius: 50%;
+  content: '';
+  animation: hero-spin .9s linear infinite;
+}
+
+@keyframes hero-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-picture { transition: none; }
+  .hero-loading span::before { animation: none; }
 }
