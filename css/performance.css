@@ -88,3 +88,100 @@
   .hero-picture { transition: none; }
   .hero-loading span::before { animation: none; }
 }
+
+/* The native right-cover layout supplies the links and the fallback for posts without art. */
+#recent-posts .recent-post-item:has(.post_cover.right) {
+  flex-direction: row;
+  height: clamp(202px, 15.2vw, 228px);
+  border-radius: 14px;
+}
+
+#recent-posts .recent-post-item .post_cover.right {
+  order: 1;
+  width: 41%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%);
+}
+
+#recent-posts .post_cover.right .post-bg {
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+#recent-posts .post-bg[src$="/year-end-cover.jpg"] { object-position: 50% 36%; }
+#recent-posts .post-bg[src$="/uart-cover.jpg"] { object-position: 50% 3%; }
+#recent-posts .recent-post-item:hover .post_cover.right .post-bg { transform: scale(1.035); }
+
+#recent-posts .recent-post-item .post_cover.right + .recent-post-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 59%;
+  height: 100%;
+  padding: 22px 3%;
+  gap: 15px;
+}
+
+#recent-posts .recent-post-item .post_cover.right + .recent-post-info > .article-meta-wrap {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 2vw, 32px);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--card-meta);
+  color: color-mix(in srgb, var(--card-meta) 65%, var(--font-color));
+}
+
+#recent-posts .post_cover.right + .recent-post-info .post-meta-date .article-meta-label { display: none; }
+
+#recent-posts .recent-post-item .post_cover.right + .recent-post-info > .article-title {
+  font-size: clamp(22px, 1.9vw, 28px);
+  color: #b52734;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+[data-theme="dark"] #recent-posts .recent-post-item .post_cover.right + .recent-post-info > .article-title {
+  color: #ff656c;
+}
+
+#recent-posts .post_cover.right + .recent-post-info .content {
+  font-size: 16px;
+  line-height: 1.8;
+  text-wrap: balance;
+  opacity: .82;
+}
+
+@media (max-width: 768px) {
+  #recent-posts .recent-post-item:has(.post_cover.right) { height: 156px; }
+  #recent-posts .recent-post-item .post_cover.right + .recent-post-info {
+    padding: 16px 4%;
+    gap: 9px;
+  }
+  #recent-posts .recent-post-item .post_cover.right + .recent-post-info > .article-meta-wrap {
+    font-size: 12px;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  #recent-posts .recent-post-item .post_cover.right + .recent-post-info > .article-title {
+    font-size: clamp(16px, 4.3vw, 21px);
+  }
+  #recent-posts .post_cover.right + .recent-post-info .content {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+}
+@media (max-width: 540px) {
+  #recent-posts .card-words { display: none; }
+  #recent-posts .post-bg[src$="/uart-cover.jpg"] { object-position: 42% 9%; }
+}
+@media (max-width: 365px) {
+  #recent-posts .card-time { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #recent-posts .recent-post-item:hover .post_cover.right .post-bg { transform: none; }
+}
